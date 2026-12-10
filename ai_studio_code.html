@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KoeHindi — Hindi Fan-Dub Anime Showcase &amp; Directory</title>
+  <meta name="description" content="Sleek dark-mode-first showcase and streaming directory for community Hindi fan-dubbed anime series and movies without an official Hindi release." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Outfit', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100 antialiased selection:bg-rose-600/30">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/90 dark:bg-[#09090B]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
+      <a href="#home" onclick="navigateTo('home'); return false;" class="font-display text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap shrink-0">
+        KoeHindi
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <a href="#home" onclick="navigateTo('home'); return false;" data-nav="home" class="nav-link py-1 whitespace-nowrap shrink-0 text-zinc-950 dark:text-zinc-50 border-b border-rose-500 transition-colors">Home</a>
+        <a href="#browse" onclick="navigateTo('browse'); return false;" data-nav="browse" class="nav-link py-1 whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Browse Anime</a>
+        <a href="#movies" onclick="navigateTo('movies'); return false;" data-nav="movies" class="nav-link py-1 whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Movies</a>
+        <a href="#requests" onclick="navigateTo('requests'); return false;" data-nav="requests" class="nav-link py-1 whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Fan-Dub Requests</a>
+        <a href="#about" onclick="navigateTo('about'); return false;" data-nav="about" class="nav-link py-1 whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">About / Disclaimer</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
+        <div class="relative w-36 sm:w-64 lg:w-72 min-w-0">
+          <svg aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="search" placeholder="Search anime..." aria-label="Search anime by title, genre, or Hindi fan-dub status"
+            class="h-9 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 pl-9 pr-3 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500" />
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 lg:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090B] px-4 py-3 lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Home</a>
+        <a href="#browse" onclick="navigateTo('browse'); return false;" class="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Browse Anime</a>
+        <a href="#movies" onclick="navigateTo('movies'); return false;" class="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Movies</a>
+        <a href="#requests" onclick="navigateTo('requests'); return false;" class="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Fan-Dub Requests</a>
+        <a href="#about" onclick="navigateTo('about'); return false;" class="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">About / Disclaimer</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DIRECTORY VIEW -->
+  <main id="directory-view" class="flex-1">
+    <section id="home" class="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-950">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="hero-carousel" class="relative my-5 sm:my-7 overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900 shadow-2xl touch-pan-y select-none">
+          <div class="pointer-events-none absolute right-4 top-4 z-20 sm:right-6 sm:top-5">
+            <span id="hero-counter" class="font-mono text-xs font-semibold text-zinc-100 bg-black/55 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1 tabular-nums">01 / 04</span>
+          </div>
+
+          <div id="hero-track" class="flex transition-transform duration-500 ease-out"></div>
+
+          <div class="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-4 border-t border-white/10 bg-[#09090B]/75 backdrop-blur-md px-4 py-2 sm:px-8">
+            <div id="hero-tabs" class="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto no-scrollbar"></div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="prevSlide()" aria-label="Previous featured anime" class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-white/15 bg-zinc-900/80 text-zinc-100 hover:bg-zinc-800">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" onclick="nextSlide()" aria-label="Next featured anime" class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-white/15 bg-zinc-900/80 text-zinc-100 hover:bg-zinc-800">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="browse" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-medium tracking-wide text-rose-600 dark:text-rose-400">Japanese Original · Hindi Fan-Dub Directory</p>
+          <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">Browse Fan-Dubbed Releases</h2>
+          <p id="catalog-stats" class="mt-1 text-sm text-zinc-600 dark:text-zinc-400"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="theme-toggle" type="button" onclick="toggleTheme()" class="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400">
+            Light Contrast
+          </button>
+
+          <div class="relative flex items-center">
+            <select id="sort-select" aria-label="Sort anime releases" class="min-h-[40px] appearance-none rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-3.5 pr-8 py-2 text-xs font-medium text-zinc-800 dark:text-zinc-200 focus:border-rose-500 focus:outline-none cursor-pointer">
+              <option value="latest">Latest Added</option>
+              <option value="az">Title (A–Z)</option>
+              <option value="popular">Most Popular</option>
+            </select>
+            <svg aria-hidden="true" class="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-4 border-y border-zinc-200 dark:border-zinc-800/80 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div id="format-tabs" class="inline-flex w-fit items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/90 p-1 shrink-0"></div>
+        <div id="genre-strip" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <div id="anime-grid" class="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4"></div>
+      <div id="empty-state" class="hidden mt-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 px-6 py-14 text-center">
+        <p class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-100">No matching fan-dub releases found</p>
+        <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">Try clearing your search query or switching back to all genres.</p>
+        <button type="button" onclick="resetFilters()" class="mt-5 inline-flex min-h-[40px] items-center justify-center rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500">Show All Titles</button>
+      </div>
+    </section>
+
+    <aside id="mid-ad-slot" class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/40 px-5 py-4 text-center sm:text-left">
+        <div>
+          <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Sponsored Placement · Non-Intrusive Reserved Slot</span>
+          <p class="text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">Directory Mid-Page Leaderboard — Responsive container (728×90 desktop / 320×100 mobile)</p>
+        </div>
+        <button type="button" onclick="document.getElementById('mid-ad-slot').remove()" class="rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 whitespace-nowrap shrink-0">Hide Empty Slot</button>
+      </div>
+    </aside>
+
+    <section id="requests" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-medium tracking-wide text-rose-600 dark:text-rose-400">Community Suggestions</p>
+          <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">Request a Hindi Fan-Dub</h2>
+          <p class="mt-2 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">Know a Japanese anime series or film that has never received an official Hindi dub? Suggest it below.</p>
+
+          <form id="request-form" class="mt-6 space-y-4">
+            <div>
+              <label for="req-title" class="block text-xs font-semibold text-zinc-800 dark:text-zinc-200">Anime Title</label>
+              <input id="req-title" type="text" required placeholder="e.g., Mushishi, Odd Taxi..." class="mt-1.5 h-11 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-sm" />
+            </div>
+            <div>
+              <label for="req-format" class="block text-xs font-semibold text-zinc-800 dark:text-zinc-200">Season / Movie</label>
+              <select id="req-format" class="mt-1.5 h-11 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-sm">
+                <option value="Series / Season">Series / Season</option>
+                <option value="Movie">Movie</option>
+              </select>
+            </div>
+            <div>
+              <label for="req-notes" class="block text-xs font-semibold text-zinc-800 dark:text-zinc-200">Notes</label>
+              <textarea id="req-notes" rows="3" placeholder="Share release year or Japanese audio availability..." class="mt-1.5 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+            <p id="req-feedback" class="hidden text-xs font-medium text-emerald-500"></p>
+            <button type="submit" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-rose-500">Submit Request</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/50 p-6">
+            <h3 class="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">Community Note &amp; Guidelines</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">We focus strictly on titles that exist in Japanese (or other original languages) without an official Hindi release. Whenever an official Hindi dub launches, fan-dubs for that title are retired.</p>
+          </div>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/50 p-6">
+            <div class="flex items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+              <h3 class="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">Recent Community Requests</h3>
+              <span id="req-count" class="font-mono text-xs text-zinc-500 tabular-nums"></span>
+            </div>
+            <ul id="req-list" class="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800/80"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="detail-view" class="hidden flex-1 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8"></main>
+
+  <footer id="about" class="border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/70 dark:bg-[#060608]">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 border-b border-zinc-200 dark:border-zinc-800/80 pb-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <h2 class="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">About KoeHindi &amp; Legal Disclaimer</h2>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">KoeHindi is a non-commercial showcase and directory dedicated to creative community Hindi fan-dubs for anime series and films that currently exist in Japanese without an official Hindi release.</p>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">All original anime titles, characters, storylines, soundtracks, and artwork belong exclusively to their respective creators, animation studios, and rights holders.</p>
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="font-display text-sm font-semibold text-zinc-950 dark:text-zinc-100">Quick Navigation</h3>
+          <ul class="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-rose-500">Home</a></li>
+            <li><a href="#browse" onclick="navigateTo('browse'); return false;" class="hover:text-rose-500">Browse Anime</a></li>
+            <li><a href="#movies" onclick="navigateTo('movies'); return false;" class="hover:text-rose-500">Movies</a></li>
+            <li><a href="#requests" onclick="navigateTo('requests'); return false;" class="hover:text-rose-500">Fan-Dub Requests</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-zinc-500">
+        <p>© 2026 KoeHindi. Community Hindi Fan-Dub Showcase Directory.</p>
+        <p>Original anime properties remain the copyright of their respective studios &amp; creators.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ANIME_CATALOG = [
+      {
+        id: 'akane-no-kiri',
+        title: 'Akane no Kiri: Crimson Ronin',
+        jpTitle: '茜の霧・紅の浪人',
+        format: 'Series',
+        genres: ['Action', 'Adventure', 'Historical'],
+        year: 2025,
+        popularity: 98,
+        addedOrder: 8,
+        featured: true,
+        posterUrl: '',
+        colors: ['#240b10', '#45121b', '#e11d48'],
+        synopsis: 'In a rain-lashed mountain province cut off from the capital, a disgraced retainer escorts a blind shrine chronicler across contested passes.',
+        credits: { collective: 'VaniCraft Studio Collective', voices: 'Aarav Kulkarni, Meera Sen', script: 'Rohan Deshmukh', mix: 'Kabir Verma' },
+        episodes: [
+          { number: 1, title: 'The Stone Bridge at Dusk', duration: '24:12', seconds: 1452, synopsis: 'Renji accepts a perilous escort contract at the cedar shrine.', videoUrl: '' },
+          { number: 2, title: 'Embers Beneath the Cedar', duration: '23:48', seconds: 1428, synopsis: 'Northern garrison trackers corner the pair at an abandoned watchtower.', videoUrl: '' },
+          { number: 3, title: 'Oath of the Broken Scabbard', duration: '24:05', seconds: 1445, synopsis: 'A ferryman reveals a hidden mountain passage.', videoUrl: '' }
+        ]
+      },
+      {
+        id: 'aether-voyagers',
+        title: 'Aether Voyagers: Beyond the Cloudline',
+        jpTitle: '雲海を越えるアエテル航海記',
+        format: 'Movie',
+        genres: ['Adventure', 'Fantasy'],
+        year: 2024,
+        popularity: 95,
+        addedOrder: 7,
+        featured: true,
+        posterUrl: '',
+        colors: ['#0c1824', '#16304a', '#38bdf8'],
+        synopsis: 'Armed with a fractured brass astrolabe, a young airship apprentice sets sail above uncharted storm clouds to locate a sunken sky archipelago.',
+        credits: { collective: 'SwarWave FanDubs', voices: 'Ananya Nair, Devansh Kapoor', script: 'Nikhil Rao', mix: 'Prateek Sharma' },
+        episodes: [
+          { number: 1, title: 'Full Feature Film (Hindi Fan-Dub)', duration: '1:58:14', seconds: 7094, synopsis: 'Complete feature-length Hindi fan-dubbed showcase.', videoUrl: '' }
+        ]
+      },
+      {
+        id: 'shinjuku-midnight-dossier',
+        title: 'Shinjuku Midnight Dossier',
+        jpTitle: '新宿真夜中調書',
+        format: 'Series',
+        genres: ['Thriller', 'Mystery', 'Drama'],
+        year: 2025,
+        popularity: 91,
+        addedOrder: 6,
+        featured: true,
+        posterUrl: '',
+        colors: ['#161224', '#2a1f45', '#a855f7'],
+        synopsis: 'A nocturnal private investigator uncovers staged disappearances linked to a defunct 1990s radio station.',
+        credits: { collective: 'NoirVoice India', voices: 'Siddharth Menon, Riya Chatterjee', script: 'Harshvardhan Roy', mix: 'Karan Malhotra' },
+        episodes: [
+          { number: 1, title: 'Case 01: Static on Frequency 88.4', duration: '23:55', seconds: 1435, synopsis: 'An unmarked cassette tape arrives after midnight.', videoUrl: '' },
+          { number: 2, title: 'Case 02: Neon Rain Ledger', duration: '24:10', seconds: 1450, synopsis: 'Tracking a former sound engineer below Kabukicho.', videoUrl: '' }
+        ]
+      },
+      {
+        id: 'iron-valkyrie',
+        title: 'Iron Valkyrie: Zero Protocol',
+        jpTitle: '鉄のヴァルキリー・零号計画',
+        format: 'Series',
+        genres: ['Shonen', 'Action', 'Sci-Fi'],
+        year: 2025,
+        popularity: 94,
+        addedOrder: 5,
+        featured: true,
+        posterUrl: '',
+        colors: ['#260d12', '#3f151d', '#fb7185'],
+        synopsis: 'When orbital elevators fall silent, an engineering cadet pilots an experimental crimson frame beneath Sector 9.',
+        credits: { collective: 'VaniCraft Studio Collective', voices: 'Yashvardhan Singh, Niharika Bose', script: 'Pranav Mishra', mix: 'Kabir Verma' },
+        episodes: [
+          { number: 1, title: 'Hangar Bay Seven', duration: '24:20', seconds: 1460, synopsis: 'A routine reactor check turns into an emergency launch.', videoUrl: '' },
+          { number: 2, title: 'Calibration Limit', duration: '23:50', seconds: 1430, synopsis: 'Rei struggles with neural sync while defending coolant lines.', videoUrl: '' }
+        ]
+      },
+      {
+        id: 'shiohama-station',
+        title: 'Shiohama Station: Coastal Harmonies',
+        jpTitle: '潮浜駅の海辺のハーモニー',
+        format: 'Movie',
+        genres: ['Slice of Life', 'Drama'],
+        year: 2024,
+        popularity: 89,
+        addedOrder: 4,
+        featured: false,
+        posterUrl: '',
+        colors: ['#1f1608', '#33240f', '#f59e0b'],
+        synopsis: 'Before their coastal railway branch closes, two high-school songwriters record ocean melodies on cassette.',
+        credits: { collective: 'Monsoon Echoes Dubbing', voices: 'Ishaan Bhatt, Tara Krishnan', script: 'Aditi Kulkarni', mix: 'Samarth Iyer' },
+        episodes: [
+          { number: 1, title: 'Full Feature Film (Hindi Fan-Dub)', duration: '1:42:08', seconds: 6128, synopsis: 'Full-length fan-dubbed musical drama.', videoUrl: '' }
+        ]
+      },
+      {
+        id: 'kurogane-blades',
+        title: 'Kurogane Blades: Ash & Ember',
+        jpTitle: '黒鉄の刃・灰と熾火',
+        format: 'Series',
+        genres: ['Shonen', 'Fantasy', 'Action'],
+        year: 2023,
+        popularity: 86,
+        addedOrder: 3,
+        featured: false,
+        posterUrl: '',
+        colors: ['#220c0c', '#421717', '#ef4444'],
+        synopsis: 'Apprentice smiths in a volcanic forge town temper spirit-bound blades to defend mining caravans.',
+        credits: { collective: 'AgniDub Community', voices: 'Raghav Tiwari, Kavya Menon', script: 'Siddhant Patel', mix: 'Vikramaditya Rao' },
+        episodes: [
+          { number: 1, title: 'First Quench in Black Iron', duration: '22:45', seconds: 1365, synopsis: 'Enji’s flawed alloy resonates with a dormant hearth spirit.', videoUrl: '' }
+        ]
+      }
+    ];
+
+    const GENRES = ['Action', 'Adventure', 'Shonen', 'Thriller', 'Fantasy', 'Slice of Life', 'Mystery', 'Sci-Fi', 'Drama', 'Historical'];
+    const DEFAULT_REQUESTS = [
+      { title: 'Mushishi: Zoku Shou (Season 2)', format: 'Series / Season', notes: 'Available only in Japanese/English subs. Atmospheric narration suits literary Hindi.', date: 'Sample Request' },
+      { title: 'Odd Taxi (TV Series)', format: 'Series / Season', notes: 'Tight mystery dialogues with no official Hindi release yet.', date: 'Sample Request' },
+      { title: 'Jin-Roh: The Wolf Brigade', format: 'Movie', notes: 'Classic theatrical anime film missing an official Hindi track.', date: 'Sample Request' }
+    ];
+
+    let state = { format: 'All', genre: 'All', sort: 'latest', search: '', slideIndex: 0, selectedAnime: null, epIndex: 0, previewTimer: null, previewSec: 0, previewPlaying: false };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function posterMarkup(anime, extraClass = '') {
+      const [c1, c2, acc] = anime.colors || ['#1c1218', '#291722', '#e11d48'];
+      const svgFallback = `
+        <div class="relative h-full w-full overflow-hidden select-none ${extraClass}" style="background:linear-gradient(160deg,${c1} 0%,${c2} 55%,#09090b 100%)">
+          <svg viewBox="0 0 300 400" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
+            <circle cx="150" cy="145" r="72" fill="none" stroke="${acc}" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M90 315 L186 74 L194 78 L110 315 Z" fill="#f4f4f5" fill-opacity="0.85"/>
+            <path d="M210 315 L122 92 L114 96 L192 315 Z" fill="${acc}" fill-opacity="0.8"/>
+            <path d="M35 340 Q150 285 265 340 L265 400 L35 400 Z" fill="#09090b" fill-opacity="0.85"/>
+          </svg>
+          <div class="pointer-events-none absolute inset-x-3 bottom-10 text-center text-[11px] font-medium tracking-widest text-white/65">${escapeHtml(anime.jpTitle)}</div>
+        </div>`;
+      if (anime.posterUrl) {
+        return `<img src="${escapeHtml(anime.posterUrl)}" alt="${escapeHtml(anime.title)}" class="h-full w-full object-cover ${extraClass}" onerror="this.outerHTML=\`${svgFallback.replace(/`/g,'\\`')}\`" />`;
+      }
+      return svgFallback;
+    }
+
+    function getHeroSlides() { return ANIME_CATALOG.filter(a => a.featured).slice(0, 4); }
+
+    function renderHero() {
+      const slides = getHeroSlides();
+      const track = document.getElementById('hero-track');
+      const tabs = document.getElementById('hero-tabs');
+      const counter = document.getElementById('hero-counter');
+
+      track.innerHTML = slides.map(anime => {
+        const countText = anime.format === 'Movie' ? anime.episodes[0].duration : `${anime.episodes.length} Eps`;
+        return `
+          <div class="relative w-full shrink-0 min-h-[360px] sm:min-h-[410px] lg:min-h-[430px] flex items-center" style="background:linear-gradient(135deg,${anime.colors[0]} 0%,#09090b 100%)">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/40 to-transparent"></div>
+            <div class="relative z-10 w-full px-5 pt-7 pb-18 sm:px-9 sm:pt-9 sm:pb-20 lg:px-12">
+              <div class="flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+                <div class="min-w-0 flex-1 max-w-xl">
+                  <div class="mb-2 flex flex-wrap items-center gap-x-2 text-xs font-medium text-zinc-300">
+                    <span class="text-rose-400 font-semibold">Hindi Fan-Dub</span>
+                    <span class="text-zinc-600">·</span>
+                    <span class="font-mono text-zinc-200 tabular-nums">${escapeHtml(countText)}</span>
+                    <span class="text-zinc-600">·</span>
+                    <span>${escapeHtml(anime.genres.slice(0, 2).join(' · '))}</span>
+                  </div>
+                  <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.12]">${escapeHtml(anime.title)}</h1>
+                  <div class="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <button type="button" onclick="openAnime('${anime.id}', 0)" class="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-rose-600 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-rose-500">Watch Episodes</button>
+                    <button type="button" onclick="openAnime('${anime.id}', 0)" class="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-zinc-600/80 bg-zinc-900/80 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-zinc-100 hover:bg-zinc-800">View Details</button>
+                  </div>
+                </div>
+                <div class="shrink-0 self-start sm:self-center">
+                  <button type="button" onclick="openAnime('${anime.id}', 0)" class="block w-28 sm:w-44 lg:w-52 aspect-[3/4] overflow-hidden rounded-xl border border-white/20 bg-zinc-950 shadow-2xl">${posterMarkup(anime)}</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      tabs.innerHTML = slides.map((s, idx) => `
+        <button type="button" onclick="setSlide(${idx})" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-left whitespace-nowrap shrink-0 ${idx === state.slideIndex ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-zinc-200'}">
+          <span class="h-1.5 rounded-full transition-all ${idx === state.slideIndex ? 'w-6 bg-rose-500' : 'w-2 bg-zinc-600'}"></span>
+          <span class="hidden md:inline max-w-[150px] truncate text-xs font-medium">${escapeHtml(s.title)}</span>
+        </button>`).join('');
+
+      track.style.transform = `translate3d(-${state.slideIndex * 100}%, 0, 0)`;
+      counter.textContent = `${String(state.slideIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    }
+
+    function setSlide(idx) { const t = getHeroSlides().length; state.slideIndex = (idx + t) % t; renderHero(); }
+    function nextSlide() { setSlide(state.slideIndex + 1); }
+    function prevSlide() { setSlide(state.slideIndex - 1); }
+
+    (function initSwipe() {
+      const box = document.getElementById('hero-carousel');
+      let startX = null;
+      box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', e => {
+        if (startX === null) return;
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 45) diff < 0 ? nextSlide() : prevSlide();
+        startX = null;
+      });
+    })();
+
+    function renderFilters() {
+      document.getElementById('format-tabs').innerHTML = ['All', 'Series', 'Movie'].map(f => {
+        const label = f === 'Movie' ? 'Movies' : f;
+        const active = state.format === f;
+        return `<button type="button" onclick="setFormat('${f}')" class="min-h-[34px] rounded-md px-3.5 py-1.5 text-xs font-semibold ${active ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950' : 'text-zinc-600 dark:text-zinc-400'}">${label}</button>`;
+      }).join('');
+
+      document.getElementById('genre-strip').innerHTML = ['All', ...GENRES].map(g => {
+        const active = state.genre === g;
+        return `<button type="button" onclick="setGenre('${g}')" class="min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium ${active ? 'bg-rose-600 text-white' : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800'}">${g === 'All' ? 'All Genres' : g}</button>`;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const q = state.search.trim().toLowerCase();
+      let list = ANIME_CATALOG.filter(a => {
+        if (state.format !== 'All' && a.format !== state.format) return false;
+        if (state.genre !== 'All' && !a.genres.includes(state.genre)) return false;
+        if (q && !`${a.title} ${a.jpTitle} ${a.format} ${a.genres.join(' ')}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => state.sort === 'az' ? a.title.localeCompare(b.title) : state.sort === 'popular' ? b.popularity - a.popularity : b.addedOrder - a.addedOrder);
+
+      const seriesCount = ANIME_CATALOG.filter(a => a.format === 'Series').length;
+      const movieCount = ANIME_CATALOG.filter(a => a.format === 'Movie').length;
+      document.getElementById('catalog-stats').textContent = `Showing ${list.length} of ${ANIME_CATALOG.length} releases · ${seriesCount} Series · ${movieCount} Movies`;
+
+      const grid = document.getElementById('anime-grid');
+      const empty = document.getElementById('empty-state');
+      if (list.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(a => {
+        const countLabel = a.format === 'Movie' ? a.episodes[0].duration : `${a.episodes.length} Episodes`;
+        return `
+          <article class="group flex flex-col">
+            <button type="button" onclick="openAnime('${a.id}', 0)" class="flex flex-col text-left rounded-xl">
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-zinc-900 shadow-sm">
+                ${posterMarkup(a, 'transition-transform duration-300 group-hover:scale-[1.03]')}
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+                <div class="absolute left-2.5 top-2.5"><span class="inline-flex rounded bg-zinc-950/85 px-2 py-1 text-[11px] font-semibold text-rose-400 border border-white/10">Hindi Fan-Dub</span></div>
+                <div class="absolute inset-x-3 bottom-2.5 flex items-center justify-between text-[11px] font-medium text-zinc-200">
+                  <span class="font-mono tabular-nums">${escapeHtml(countLabel)}</span><span>${a.format}</span>
+                </div>
+              </div>
+              <div class="mt-3 px-0.5">
+                <h3 class="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-rose-500 line-clamp-1">${escapeHtml(a.title)}</h3>
+                <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">${escapeHtml(a.genres.slice(0,2).join(' · '))} · ${a.year}</p>
+              </div>
+            </button>
+          </article>`;
+      }).join('');
+    }
+
+    function setFormat(f) { state.format = f; renderFilters(); renderCatalog(); }
+    function setGenre(g) { state.genre = state.genre === g ? 'All' : g; renderFilters(); renderCatalog(); }
+    function resetFilters() { state.format = 'All'; state.genre = 'All'; state.search = ''; document.getElementById('search-input').value = ''; renderFilters(); renderCatalog(); }
+
+    function resolveVideo(url) {
+      const u = (url || '').trim();
+      if (!u) return { type: 'preview', src: '' };
+      if (u.includes('youtube.com/watch')) { const id = new URL(u).searchParams.get('v'); if (id) return { type: 'embed', src: `https://www.youtube.com/embed/${id}?rel=0` }; }
+      if (u.includes('youtu.be/')) { const id = u.split('youtu.be/')[1].split(/[?#]/)[0]; if (id) return { type: 'embed', src: `https://www.youtube.com/embed/${id}?rel=0` }; }
+      if (u.includes('youtube.com/embed') || u.includes('player.vimeo.com') || u.includes('drive.google.com/file/d/')) {
+        if (u.includes('drive.google.com/file/d/')) { const m = u.match(/\/file\/d\/([^/]+)/); if (m) return { type: 'embed', src: `https://drive.google.com/file/d/${m[1]}/preview` }; }
+        return { type: 'embed', src: u };
+      }
+      return { type: 'video', src: u };
+    }
+
+    function openAnime(id, epIdx = 0) {
+      const anime = ANIME_CATALOG.find(a => a.id === id);
+      if (!anime) return;
+      clearInterval(state.previewTimer);
+      state.selectedAnime = anime; state.epIndex = epIdx; state.previewSec = 0; state.previewPlaying = false;
+      document.getElementById('directory-view').classList.add('hidden');
+      const dv = document.getElementById('detail-view');
+      dv.classList.remove('hidden');
+
+      const ep = anime.episodes[epIdx] || anime.episodes[0];
+      const video = resolveVideo(ep.videoUrl);
+      const playerHtml = video.type === 'embed'
+        ? `<iframe src="${escapeHtml(video.src)}" class="h-full w-full" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        : video.type === 'video'
+        ? `<video src="${escapeHtml(video.src)}" controls playsinline class="h-full w-full bg-black"></video>`
+        : `<div class="relative h-full w-full flex flex-col items-center justify-center px-6 text-center bg-zinc-950">
+            <span class="rounded bg-rose-600/90 px-2.5 py-1 text-xs font-semibold text-white mb-4">Hindi Fan-Dub Audio · Preview Player</span>
+            <button type="button" onclick="togglePreview()" class="flex h-16 w-16 items-center justify-center rounded-full bg-rose-600 text-white shadow-xl hover:bg-rose-500">
+              <span id="preview-play-label" class="text-xs font-bold">PLAY</span>
+            </button>
+            <p class="mt-4 font-display text-lg font-semibold text-white">${escapeHtml(ep.title)}</p>
+            <p id="preview-clock" class="mt-1 font-mono text-xs text-zinc-400">00:00 / ${escapeHtml(ep.duration)}</p>
+          </div>`;
+
+      dv.innerHTML = `
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="closeDetail()" class="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 py-2 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">← Back to Directory</button>
+          <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400"><span class="text-rose-500 font-semibold">Japanese Original · Hindi Fan-Dub</span> · ${anime.format} · ${anime.year}</div>
+        </div>
+        <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-lg">${playerHtml}</div>
+        <div class="mt-4 flex flex-col gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-rose-500">Episode ${ep.number} of ${anime.episodes.length}</p>
+            <h2 class="truncate font-display text-lg font-semibold">${escapeHtml(ep.title)}</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" ${epIdx <= 0 ? 'disabled' : ''} onclick="openAnime('${anime.id}', ${epIdx - 1})" class="min-h-[40px] rounded-lg border border-zinc-200 dark:border-zinc-700 px-3.5 py-2 text-xs sm:text-sm font-medium disabled:opacity-40">Previous Episode</button>
+            <button type="button" ${epIdx >= anime.episodes.length - 1 ? 'disabled' : ''} onclick="openAnime('${anime.id}', ${epIdx + 1})" class="min-h-[40px] rounded-lg bg-rose-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white disabled:opacity-40">Next Episode</button>
+          </div>
+        </div>
+        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-col gap-6 sm:flex-row">
+              <div class="w-40 shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 aspect-[3/4]">${posterMarkup(anime)}</div>
+              <div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold">${escapeHtml(anime.title)}</h1>
+                <p class="mt-1 text-sm text-zinc-500">${escapeHtml(anime.jpTitle)} · ${escapeHtml(anime.genres.join(' · '))}</p>
+                <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">${escapeHtml(anime.synopsis)}</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6">
+              <h3 class="font-display text-lg font-semibold border-b border-zinc-200 dark:border-zinc-800 pb-3">Fan-Dub Credits</h3>
+              <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div><dt class="text-xs text-zinc-500">Collective</dt><dd class="font-medium">${escapeHtml(anime.credits.collective)}</dd></div>
+                <div><dt class="text-xs text-zinc-500">Lead Hindi Voices</dt><dd class="font-medium">${escapeHtml(anime.credits.voices)}</dd></div>
+                <div><dt class="text-xs text-zinc-500">Script</dt><dd class="font-medium">${escapeHtml(anime.credits.script)}</dd></div>
+                <div><dt class="text-xs text-zinc-500">Audio Mix</dt><dd class="font-medium">${escapeHtml(anime.credits.mix)}</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="lg:col-span-5">
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 space-y-2.5">
+              <h3 class="font-display text-lg font-semibold border-b border-zinc-200 dark:border-zinc-800 pb-3">Episode List (${anime.episodes.length})</h3>
+              ${anime.episodes.map((e, i) => `
+                <button type="button" onclick="openAnime('${anime.id}', ${i})" class="w-full rounded-xl border p-3.5 text-left ${i === epIdx ? 'border-rose-500/70 bg-rose-500/10' : 'border-zinc-200 dark:border-zinc-800'}">
+                  <div class="flex justify-between text-xs font-mono"><span class="${i === epIdx ? 'text-rose-500 font-semibold' : 'text-zinc-500'}">EP ${String(e.number).padStart(2,'0')}</span><span>${escapeHtml(e.duration)}</span></div>
+                  <p class="mt-1 font-display text-sm font-semibold">${escapeHtml(e.title)}</p>
+                </button>`).join('')}
+            </div>
+          </aside>
+        </div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePreview() {
+      const ep = state.selectedAnime?.episodes[state.epIndex];
+      if (!ep) return;
+      state.previewPlaying = !state.previewPlaying;
+      const lbl = document.getElementById('preview-play-label');
+      if (lbl) lbl.textContent = state.previewPlaying ? 'PAUSE' : 'PLAY';
+      clearInterval(state.previewTimer);
+      if (state.previewPlaying) {
+        state.previewTimer = setInterval(() => {
+          state.previewSec++;
+          const m = String(Math.floor(state.previewSec / 60)).padStart(2, '0');
+          const s = String(state.previewSec % 60).padStart(2, '0');
+          const clk = document.getElementById('preview-clock');
+          if (clk) clk.textContent = `${m}:${s} / ${ep.duration}`;
+        }, 1000);
+      }
+    }
+
+    function closeDetail() {
+      clearInterval(state.previewTimer);
+      state.selectedAnime = null;
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('directory-view').classList.remove('hidden');
+    }
+
+    function navigateTo(section) {
+      closeDetail();
+      document.getElementById('mobile-menu').classList.add('hidden');
+      if (section === 'movies') setFormat('Movie');
+      else if (section === 'browse') setFormat('All');
+      setTimeout(() => {
+        if (section === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+        else document.getElementById(section === 'movies' ? 'browse' : section)?.scrollIntoView({ behavior: 'smooth' });
+      }, 30);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-toggle').textContent = isDark ? 'Light Contrast' : 'Dark Mode';
+    }
+
+    function renderRequests() {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('koehindi_requests') || '[]'); } catch {}
+      const list = [...saved, ...DEFAULT_REQUESTS];
+      document.getElementById('req-count').textContent = `${list.length} Listed`;
+      document.getElementById('req-list').innerHTML = list.slice(0, 5).map(r => `
+        <li class="py-3 first:pt-0 last:pb-0">
+          <div class="flex flex-wrap justify-between gap-2">
+            <p class="font-display text-sm font-semibold">${escapeHtml(r.title)}</p>
+            <span class="text-xs text-zinc-500">${escapeHtml(r.format)} · ${escapeHtml(r.date)}</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">${escapeHtml(r.notes)}</p>
+        </li>`).join('');
+    }
+
+    document.getElementById('request-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('req-title').value.trim();
+      if (!title) return;
+      const format = document.getElementById('req-format').value;
+      const notes = document.getElementById('req-notes').value.trim() || 'Requested for Hindi fan-dub.';
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('koehindi_requests') || '[]'); } catch {}
+      saved.unshift({ title, format, notes, date: 'Just now' });
+      localStorage.setItem('koehindi_requests', JSON.stringify(saved));
+      e.target.reset();
+      const fb = document.getElementById('req-feedback');
+      fb.textContent = 'Request added to your list.';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 3500);
+      renderRequests();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      if (state.selectedAnime && state.search.trim()) closeDetail();
+      renderCatalog();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    renderHero();
+    renderFilters();
+    renderCatalog();
+    renderRequests();
+  </script>
+</body>
+</html>
